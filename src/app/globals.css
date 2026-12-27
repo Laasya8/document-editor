@@ -1,0 +1,435 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html,
+  body {
+    @apply bg-[#f7f7f5] text-slate-900 antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  ::selection {
+    @apply bg-blue-100 text-slate-900;
+  }
+
+  .dark ::selection {
+    @apply bg-blue-500/35 text-white;
+  }
+}
+
+/* Crisp avatar stack ring immune to OS prefers-color-scheme mismatch */
+.folio-avatar-ring {
+  box-shadow: 0 0 0 2px #ffffff;
+}
+
+.dark .folio-avatar-ring {
+  box-shadow: 0 0 0 2px #18181b;
+}
+
+.folio-avatar-overflow {
+  background-color: #e2e8f0;
+  color: #334155;
+}
+
+.dark .folio-avatar-overflow {
+  background-color: #3f3f46;
+  color: #e4e4e7;
+}
+
+/* Warm editorial dark theme overrides so every surface stays cohesive */
+.dark body,
+.dark .bg-\[\#f7f7f5\],
+.dark .bg-slate-50,
+.dark .bg-slate-100 {
+  background-color: #111113 !important;
+  color: #f4f4f5;
+}
+
+.dark header {
+  background-color: rgba(24, 24, 27, 0.88) !important;
+  border-color: rgba(63, 63, 70, 0.7) !important;
+}
+
+.dark .bg-white,
+.dark .bg-white\/95,
+.dark .bg-white\/90,
+.dark .bg-white\/85 {
+  background-color: #18181b !important;
+}
+
+.dark .bg-slate-50\/50,
+.dark .bg-slate-50\/60,
+.dark .bg-slate-50\/70,
+.dark .bg-slate-50\/80,
+.dark .bg-slate-200\/60 {
+  background-color: #202024 !important;
+}
+
+.dark .border-slate-100,
+.dark .border-slate-200,
+.dark .border-slate-200\/75,
+.dark .border-slate-200\/80,
+.dark .border-slate-200\/85,
+.dark .border-slate-200\/90,
+.dark .border-slate-300 {
+  border-color: #2e2e33 !important;
+}
+
+.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #27272a !important;
+}
+
+.dark .text-slate-900,
+.dark .text-slate-800 {
+  color: #f4f4f5 !important;
+}
+
+.dark .text-slate-700,
+.dark .text-slate-600 {
+  color: #d4d4d8 !important;
+}
+
+.dark .text-slate-500,
+.dark .text-slate-400 {
+  color: #a1a1aa !important;
+}
+
+.dark .hover\:bg-slate-50:hover,
+.dark .hover\:bg-slate-100:hover {
+  background-color: #27272a !important;
+}
+
+.dark input:not([type="checkbox"]):not([type="radio"]),
+.dark select,
+.dark textarea {
+  background-color: #1e1e22;
+  color: #f4f4f5;
+  border-color: #3f3f46;
+}
+
+.dark input::placeholder {
+  color: #71717a;
+}
+
+.dark .bg-slate-900 {
+  background-color: #f4f4f5 !important;
+  color: #09090b !important;
+}
+
+.dark .hover\:bg-slate-800:hover {
+  background-color: #e4e4e7 !important;
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: folio-fade-in 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .animate-modal-pop {
+    animation: folio-modal-pop 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .animate-slide-up {
+    animation: folio-slide-up 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .animate-menu-in {
+    transform-origin: top right;
+    animation: folio-menu-in 150ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+@keyframes folio-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes folio-modal-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes folio-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes folio-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Subtle refined scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(100, 116, 139, 0.5);
+}
+
+/* Editorial rich-text editor typography */
+.ajaia-editor .ProseMirror {
+  outline: none;
+  min-height: 540px;
+  font-size: 1.02rem;
+  line-height: 1.75;
+  color: #1e293b;
+  letter-spacing: -0.004em;
+}
+
+.dark .ajaia-editor .ProseMirror {
+  color: #e4e4e7;
+}
+
+.ajaia-editor .ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: #94a3b8;
+  pointer-events: none;
+  height: 0;
+}
+
+.dark .ajaia-editor .ProseMirror p.is-editor-empty:first-child::before {
+  color: #71717a;
+}
+
+.ajaia-editor .ProseMirror h1 {
+  font-size: 2.05rem;
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  color: #0f172a;
+  margin-top: 0.2rem;
+  margin-bottom: 0.9rem;
+}
+
+.ajaia-editor .ProseMirror h2 {
+  font-size: 1.45rem;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -0.018em;
+  color: #0f172a;
+  margin-top: 1.8rem;
+  margin-bottom: 0.65rem;
+}
+
+.ajaia-editor .ProseMirror h3 {
+  font-size: 1.18rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: #1e293b;
+  margin-top: 1.45rem;
+  margin-bottom: 0.5rem;
+}
+
+.dark .ajaia-editor .ProseMirror h1,
+.dark .ajaia-editor .ProseMirror h2,
+.dark .ajaia-editor .ProseMirror h3,
+.dark .ajaia-editor .ProseMirror strong {
+  color: #fafafa;
+}
+
+.ajaia-editor .ProseMirror p {
+  margin-top: 0;
+  margin-bottom: 0.85rem;
+}
+
+.ajaia-editor .ProseMirror ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin-top: 0.25rem;
+  margin-bottom: 1rem;
+}
+
+.ajaia-editor .ProseMirror ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+  margin-top: 0.25rem;
+  margin-bottom: 1rem;
+}
+
+.ajaia-editor .ProseMirror li {
+  margin-bottom: 0.3rem;
+}
+
+.ajaia-editor .ProseMirror li p {
+  margin-bottom: 0.2rem;
+}
+
+.ajaia-editor .ProseMirror blockquote {
+  border-left: 3px solid #cbd5e1;
+  padding-left: 1rem;
+  margin: 1.1rem 0;
+  color: #475569;
+  font-style: italic;
+}
+
+.dark .ajaia-editor .ProseMirror blockquote {
+  border-left-color: #52525b;
+  color: #a1a1aa;
+}
+
+.ajaia-editor .ProseMirror mark {
+  background-color: #fef08a;
+  color: #18181b;
+  padding: 0.05em 0.2em;
+  border-radius: 0.2rem;
+}
+
+.dark .ajaia-editor .ProseMirror mark {
+  background-color: rgba(250, 204, 21, 0.35);
+  color: #fef9c3;
+}
+
+.ajaia-editor .ProseMirror code {
+  background-color: #f1f5f9;
+  color: #0f172a;
+  padding: 0.15em 0.38em;
+  border-radius: 0.3rem;
+  font-size: 0.87em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.dark .ajaia-editor .ProseMirror code {
+  background-color: #27272a;
+  color: #f4f4f5;
+}
+
+.ajaia-editor .ProseMirror pre {
+  background-color: #0f172a;
+  color: #f8fafc;
+  padding: 1rem 1.2rem;
+  border-radius: 0.65rem;
+  overflow-x: auto;
+  margin: 1.1rem 0;
+}
+
+.ajaia-editor .ProseMirror pre code {
+  background-color: transparent;
+  color: inherit;
+  padding: 0;
+  font-size: 0.875rem;
+}
+
+.ajaia-editor .ProseMirror hr {
+  border: none;
+  border-top: 1px solid #e2e8f0;
+  margin: 1.9rem 0;
+}
+
+.dark .ajaia-editor .ProseMirror hr {
+  border-top-color: #3f3f46;
+}
+
+.ajaia-editor .ProseMirror a {
+  color: #2563eb;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.dark .ajaia-editor .ProseMirror a {
+  color: #60a5fa;
+}
+
+.ajaia-editor .ProseMirror strong {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.ajaia-editor .ProseMirror s {
+  text-decoration: line-through;
+  opacity: 0.78;
+}
+
+.ajaia-editor.is-readonly .ProseMirror {
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in,
+  .animate-modal-pop,
+  .animate-slide-up,
+  .animate-menu-in {
+    animation: none;
+  }
+}
+
+/* Crisp Print / Save as PDF stylesheet */
+@media print {
+  header,
+  footer,
+  .print\:hidden {
+    display: none !important;
+  }
+
+  html,
+  body,
+  .dark body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  main {
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  article {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+
+  .ajaia-editor .ProseMirror {
+    min-height: 0 !important;
+    color: #0f172a !important;
+  }
+
+  .ajaia-editor .ProseMirror h1,
+  .ajaia-editor .ProseMirror h2,
+  .ajaia-editor .ProseMirror h3,
+  .ajaia-editor .ProseMirror strong {
+    color: #0f172a !important;
+  }
+}
