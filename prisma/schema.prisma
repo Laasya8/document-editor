@@ -1,0 +1,125 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ShareRole {
+  EDITOR
+  VIEWER
+}
+
+enum CommentType {
+  COMMENT
+  SUGGESTION
+}
+
+enum CommentStatus {
+  OPEN
+  RESOLVED
+  ACCEPTED
+  REJECTED
+}
+
+model User {
+  id          String   @id @default(cuid())
+  email       String   @unique
+  name        String
+  avatarColor String   @default("#2563eb")
+  createdAt   DateTime @default(now())
+
+  ownedDocuments Document[]         @relation("OwnedDocuments")
+  shares         DocumentShare[]    @relation("SharedWithUser")
+  createdShares  DocumentShare[]    @relation("CreatedByUser")
+  savedVersions  DocumentVersion[]  @relation("SavedVersions")
+  comments       DocumentComment[]  @relation("AuthoredComments")
+  presences      DocumentPresence[] @relation("DocumentPresences")
+}
+
+model Document {
+  id        String   @id @default(cuid())
+  title     String
+  content   String   @default("<p></p>")
+  ownerId   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  owner     User               @relation("OwnedDocuments", fields: [ownerId], references: [id], onDelete: Cascade)
+  shares    DocumentShare[]
+  versions  DocumentVersion[]
+  comments  DocumentComment[]
+  presences DocumentPresence[]
+
+  @@index([ownerId])
+  @@index([updatedAt])
+}
+
+model DocumentComment {
+  id            String        @id @default(cuid())
+  documentId    String
+  authorId      String
+  type          CommentType   @default(COMMENT)
+  status        CommentStatus @default(OPEN)
+  body          String
+  quotedText    String?
+  suggestedText String?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  document Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  author   User     @relation("AuthoredComments", fields: [authorId], references: [id], onDelete: Cascade)
+
+  @@index([documentId, createdAt])
+  @@index([authorId])
+}
+
+model DocumentPresence {
+  id         String   @id @default(cuid())
+  documentId String
+  userId     String
+  isTyping   Boolean  @default(false)
+  lastSeenAt DateTime @default(now())
+
+  document Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  user     User     @relation("DocumentPresences", fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([documentId, userId])
+  @@index([documentId, lastSeenAt])
+}
+
+model DocumentVersion {
+  id         String   @id @default(cuid())
+  documentId String
+  title      String
+  content    String
+  savedById  String
+  label      String?
+  createdAt  DateTime @default(now())
+
+  document Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  savedBy  User     @relation("SavedVersions", fields: [savedById], references: [id], onDelete: Cascade)
+
+  @@index([documentId, createdAt])
+  @@index([savedById])
+}
+
+model DocumentShare {
+  id          String    @id @default(cuid())
+  documentId  String
+  userId      String
+  role        ShareRole @default(VIEWER)
+  createdById String
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  document  Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  user      User     @relation("SharedWithUser", fields: [userId], references: [id], onDelete: Cascade)
+  createdBy User     @relation("CreatedByUser", fields: [createdById], references: [id], onDelete: Cascade)
+
+  @@unique([documentId, userId])
+  @@index([userId])
+  @@index([documentId])
+}
