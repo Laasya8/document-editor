@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
-  serverExternalPackages: ["mammoth", "sanitize-html"],
+  serverExternalPackages: ["mammoth"],
 };
 
 export default nextConfig;
