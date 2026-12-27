@@ -1,8 +1,8 @@
 # Submission Overview — Folio
 
-- **Live Application URL:** <ADD_LIVE_URL>
+- **Live Application URL:** https://document-editor-blond-delta.vercel.app/
 - **Walkthrough Video URL:** See `WALKTHROUGH_URL.txt`
-- **Repository URL:** <ADD_REPOSITORY_URL>
+- **Repository URL:** https://github.com/Laasya8/document-editor
 
 ## Included Deliverables
 
