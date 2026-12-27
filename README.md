@@ -3,6 +3,7 @@
 A lightweight collaborative document editor inspired by Google Docs, built for the Ajaia LLC full-stack take-home assignment.
 
 - **Live Demo:** https://document-editor-blond-delta.vercel.app/
+- **Walkthrough Video:** https://www.loom.com/share/4d0687f9ed404ebc9051cea75e212b20
 - **Source Code:** https://github.com/Laasya8/document-editor
 
 ## Features

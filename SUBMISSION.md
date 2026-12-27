@@ -1,7 +1,7 @@
 # Submission Overview — Folio
 
 - **Live Application URL:** https://document-editor-blond-delta.vercel.app/
-- **Walkthrough Video URL:** See `WALKTHROUGH_URL.txt`
+- **Walkthrough Video URL:** https://www.loom.com/share/4d0687f9ed404ebc9051cea75e212b20
 - **Repository URL:** https://github.com/Laasya8/document-editor
 
 ## Included Deliverables
